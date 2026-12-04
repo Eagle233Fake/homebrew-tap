@@ -1,6 +1,6 @@
 cask "relecture" do
-  version "0.3.0"
-  sha256 "885f1b6f50a360573ba1f10730d56529406f7503d5d5df82887923a6914303e1"
+  version "0.4.0"
+  sha256 "b1ff4971046eb51e5cfd01a0bfa6367a2eb8424f4c347484c99e14c5bc46b9d5"
 
   url "https://github.com/Eagle233Fake/homebrew-tap/releases/download/relecture-v#{version}/Relecture-#{version}.zip"
   name "Relecture"
@@ -8,6 +8,8 @@ cask "relecture" do
   homepage "https://github.com/Eagle233Fake/homebrew-tap"
 
   depends_on arch: :arm64
+  # Local transcription runs whisper.cpp; audio goes through ffmpeg.
+  depends_on formula: ["whisper-cpp", "ffmpeg"]
   depends_on macos: :ventura
 
   app "Relecture.app"
