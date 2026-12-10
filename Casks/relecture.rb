@@ -14,10 +14,10 @@ cask "relecture" do
 
   app "Relecture.app"
 
-  # The app is ad-hoc signed, not notarized; without this Gatekeeper blocks the first launch.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Relecture.app"]
+  # The app is signed with its own certificate but not notarized; without this Gatekeeper
+  # blocks the first launch.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Relecture.app"]
   end
 
   zap trash: [
