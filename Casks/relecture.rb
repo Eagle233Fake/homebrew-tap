@@ -1,6 +1,6 @@
 cask "relecture" do
-  version "0.12.8"
-  sha256 "a35ef68cb089f0f00ffe8ef1bf6756132092d9572bb192676a7cc90b6b043ab4"
+  version "0.12.9"
+  sha256 "3073d5fa60aee5a659276e2d2ce22bb17ebe83003abc5c320c7225d058acf791"
 
   url "https://github.com/Eagle233Fake/homebrew-tap/releases/download/relecture-v#{version}/Relecture-#{version}.zip"
   name "Relecture"
